@@ -30,7 +30,7 @@ Set SMTP values to send signup verification and welcome emails. Signup asks for 
 
 ## Deploy to Render
 
-The root `render.yaml` Blueprint deploys the Spring Boot API as a Docker web service and the Expo web export as a static site. It uses the existing Neon PostgreSQL database; the backend runs Flyway migrations on startup. The frontend install command uses npm's legacy peer resolution because Expo Router 58 declares an optional React Native Testing Library 14+ peer while the existing test dependency is pinned to 13; the locked dependency versions are otherwise preserved.
+The root `render.yaml` Blueprint deploys the Spring Boot API on Render's free web-service plan and the Expo web export as a free static site. It uses the existing Neon PostgreSQL database; the backend runs Flyway migrations on startup. The free API service can sleep while idle and may take about a minute to wake; Render requests on the service count toward workspace quotas. Free Render services cannot send SMTP traffic on ports 25, 465, or 587, so production signup email verification needs an email provider/API that works over HTTPS or a paid service. The frontend install command uses npm's legacy peer resolution because Expo Router 58 declares an optional React Native Testing Library 14+ peer while the existing test dependency is pinned to 13; the locked dependency versions are otherwise preserved.
 
 1. Push this project to a GitHub repository. Do not commit `.env` files.
 2. In Render, choose **New → Blueprint**, connect the repository, and select the root `render.yaml`.
