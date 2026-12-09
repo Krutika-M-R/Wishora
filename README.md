@@ -41,7 +41,7 @@ The root `render.yaml` Blueprint deploys the Spring Boot API on Render's free we
 5. Set the API service's `CORS_ORIGINS` to the exact web origin, for example `https://<your-web-service>.onrender.com` (no trailing slash). If you later add a custom domain, update this value too.
 6. For email verification and signup to work in production, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, and `SMTP_SECURE` on the API service. Redeploy after changing environment variables.
 
-The Blueprint generates `JWT_SECRET` automatically. Keep database credentials and all SMTP values in Render's environment settings, not in source control. The Expo API URL is embedded at web build time, so redeploy the static site after changing it. Check the API at `/api/v1/health` after deployment.
+The Blueprint generates `JWT_SECRET` automatically. Keep database credentials and all SMTP values in Render's environment settings, not in source control. The frontend `.npmrc` enables legacy peer resolution so Render's default `npm install` command works with the current Expo Router and React Native Testing Library versions; the Blueprint build command also passes this option explicitly. The Expo API URL is embedded at web build time, so redeploy the static site after changing it. Check the API at `/api/v1/health` after deployment.
 
 ## Run and test
 
