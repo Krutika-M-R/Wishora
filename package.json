@@ -1,0 +1,22 @@
+{
+  "name": "wishora",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:api": "mvn -f backend/pom.xml spring-boot:run",
+    "build:api": "mvn -f backend/pom.xml clean package",
+    "test:api": "mvn -f backend/pom.xml test",
+    "dev:frontend": "npm --prefix frontend run start",
+    "dev:web": "npm --prefix frontend run web",
+    "android": "npm --prefix frontend run android",
+    "ios": "npm --prefix frontend run ios",
+    "lint": "npm --prefix frontend run lint && mvn -f backend/pom.xml verify",
+    "test": "npm --prefix frontend run test && mvn -f backend/pom.xml test",
+    "db:migrate": "mvn -f backend/pom.xml spring-boot:run -Dspring-boot.run.arguments=--spring.main.web-application-type=none",
+    "db:migrate:deploy": "mvn -f backend/pom.xml spring-boot:run -Dspring-boot.run.arguments=--spring.main.web-application-type=none"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

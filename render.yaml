@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: wishora-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: wishora-web
+    runtime: static
+    buildCommand: npm ci --legacy-peer-deps --prefix frontend && npm --prefix frontend run build:web
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: EXPO_PUBLIC_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

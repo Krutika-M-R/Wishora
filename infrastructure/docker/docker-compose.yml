@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wishora
+      POSTGRES_USER: wishora
+      POSTGRES_PASSWORD: wishora
+    ports:
+      - "5433:5432"
+    volumes:
+      - wishora_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wishora -d wishora"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  wishora_postgres:
